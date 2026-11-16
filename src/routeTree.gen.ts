@@ -10,33 +10,181 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedMeusCuponsRouteImport } from './routes/_authenticated.meus-cupons'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated.perfil'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminEstabelecimentosRouteImport } from './routes/admin.estabelecimentos'
+import { Route as AdminPromocoesRouteImport } from './routes/admin.promocoes'
+import { Route as EstabelecimentosIndexRouteImport } from './routes/estabelecimentos.index'
+import { Route as EstabelecimentosIdRouteImport } from './routes/estabelecimentos.$id'
+import { Route as PromocoesIdRouteImport } from './routes/promocoes.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedMeusCuponsRoute = AuthenticatedMeusCuponsRouteImport.update({
+  id: '/meus-cupons',
+  path: '/meus-cupons',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEstabelecimentosRoute = AdminEstabelecimentosRouteImport.update({
+  id: '/estabelecimentos',
+  path: '/estabelecimentos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPromocoesRoute = AdminPromocoesRouteImport.update({
+  id: '/promocoes',
+  path: '/promocoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const EstabelecimentosIndexRoute = EstabelecimentosIndexRouteImport.update({
+  id: '/estabelecimentos/',
+  path: '/estabelecimentos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstabelecimentosIdRoute = EstabelecimentosIdRouteImport.update({
+  id: '/estabelecimentos/$id',
+  path: '/estabelecimentos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromocoesIdRoute = PromocoesIdRouteImport.update({
+  id: '/promocoes/$id',
+  path: '/promocoes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/cadastro': typeof CadastroRoute
+  '/login': typeof LoginRoute
+  '/meus-cupons': typeof AuthenticatedMeusCuponsRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
+  '/admin/promocoes': typeof AdminPromocoesRoute
+  '/estabelecimentos/$id': typeof EstabelecimentosIdRoute
+  '/promocoes/$id': typeof PromocoesIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/estabelecimentos/': typeof EstabelecimentosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
+  '/login': typeof LoginRoute
+  '/meus-cupons': typeof AuthenticatedMeusCuponsRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
+  '/admin/promocoes': typeof AdminPromocoesRoute
+  '/estabelecimentos/$id': typeof EstabelecimentosIdRoute
+  '/promocoes/$id': typeof PromocoesIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/estabelecimentos': typeof EstabelecimentosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/cadastro': typeof CadastroRoute
+  '/login': typeof LoginRoute
+  '/_authenticated/meus-cupons': typeof AuthenticatedMeusCuponsRoute
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
+  '/admin/promocoes': typeof AdminPromocoesRoute
+  '/estabelecimentos/$id': typeof EstabelecimentosIdRoute
+  '/promocoes/$id': typeof PromocoesIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/estabelecimentos/': typeof EstabelecimentosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/cadastro'
+    | '/login'
+    | '/meus-cupons'
+    | '/perfil'
+    | '/admin/estabelecimentos'
+    | '/admin/promocoes'
+    | '/estabelecimentos/$id'
+    | '/promocoes/$id'
+    | '/admin/'
+    | '/estabelecimentos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cadastro'
+    | '/login'
+    | '/meus-cupons'
+    | '/perfil'
+    | '/admin/estabelecimentos'
+    | '/admin/promocoes'
+    | '/estabelecimentos/$id'
+    | '/promocoes/$id'
+    | '/admin'
+    | '/estabelecimentos'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/admin'
+    | '/cadastro'
+    | '/login'
+    | '/_authenticated/meus-cupons'
+    | '/_authenticated/perfil'
+    | '/admin/estabelecimentos'
+    | '/admin/promocoes'
+    | '/estabelecimentos/$id'
+    | '/promocoes/$id'
+    | '/admin/'
+    | '/estabelecimentos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  CadastroRoute: typeof CadastroRoute
+  LoginRoute: typeof LoginRoute
+  EstabelecimentosIdRoute: typeof EstabelecimentosIdRoute
+  PromocoesIdRoute: typeof PromocoesIdRoute
+  EstabelecimentosIndexRoute: typeof EstabelecimentosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +196,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/meus-cupons': {
+      id: '/_authenticated/meus-cupons'
+      path: '/meus-cupons'
+      fullPath: '/meus-cupons'
+      preLoaderRoute: typeof AuthenticatedMeusCuponsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/estabelecimentos': {
+      id: '/admin/estabelecimentos'
+      path: '/estabelecimentos'
+      fullPath: '/admin/estabelecimentos'
+      preLoaderRoute: typeof AdminEstabelecimentosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/promocoes': {
+      id: '/admin/promocoes'
+      path: '/promocoes'
+      fullPath: '/admin/promocoes'
+      preLoaderRoute: typeof AdminPromocoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/estabelecimentos/': {
+      id: '/estabelecimentos/'
+      path: '/estabelecimentos'
+      fullPath: '/estabelecimentos/'
+      preLoaderRoute: typeof EstabelecimentosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estabelecimentos/$id': {
+      id: '/estabelecimentos/$id'
+      path: '/estabelecimentos/$id'
+      fullPath: '/estabelecimentos/$id'
+      preLoaderRoute: typeof EstabelecimentosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promocoes/$id': {
+      id: '/promocoes/$id'
+      path: '/promocoes/$id'
+      fullPath: '/promocoes/$id'
+      preLoaderRoute: typeof PromocoesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedMeusCuponsRoute: typeof AuthenticatedMeusCuponsRoute
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedMeusCuponsRoute: AuthenticatedMeusCuponsRoute,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
+interface AdminRouteChildren {
+  AdminEstabelecimentosRoute: typeof AdminEstabelecimentosRoute
+  AdminPromocoesRoute: typeof AdminPromocoesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminEstabelecimentosRoute: AdminEstabelecimentosRoute,
+  AdminPromocoesRoute: AdminPromocoesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  CadastroRoute: CadastroRoute,
+  LoginRoute: LoginRoute,
+  EstabelecimentosIdRoute: EstabelecimentosIdRoute,
+  PromocoesIdRoute: PromocoesIdRoute,
+  EstabelecimentosIndexRoute: EstabelecimentosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
