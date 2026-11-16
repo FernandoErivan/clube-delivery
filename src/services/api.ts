@@ -2,13 +2,14 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 
 import { tokenStorage } from "./tokenStorage";
 
-export const API_URL: string = import.meta.env.VITE_API_URL || "http://localhost:8080";
+export const API_URL: string = import.meta.env.VITE_API_URL || "https://delivery-club.onrender.com";
 
 /** Rotas públicas de autenticação: um 401 aqui significa credenciais inválidas, não sessão expirada. */
 const AUTH_ROUTES = ["/api/auth/login", "/api/auth/register"];
 
 export const api = axios.create({
   baseURL: API_URL,
+  timeout: 60000, //60 segundos para suportar a reinicialização do Render
   headers: { "Content-Type": "application/json", Accept: "application/json" },
   // Spring espera arrays repetidos: sort=a,asc&sort=b,desc (sem colchetes)
   paramsSerializer: { indexes: null },
@@ -68,19 +69,25 @@ export function getApiErrorMessage(error: unknown, fallback = "Algo deu errado. 
     }
     const data = error.response.data as Record<string, unknown> | string | undefined;
     if (typeof data === "string" && data.trim()) return data;
+
     if (data && typeof data === "object") {
-      const errors = data.errors;
+      const errors = data["errors"];
       if (Array.isArray(errors) && errors.length) {
-        const first = errors[0] as Record<string, unknown> | string;
+        const first = errors[0];
         if (typeof first === "string") return first;
-        if (first && typeof first.defaultMessage === "string") return first.defaultMessage;
-        if (first && typeof first.message === "string") return first.message;
+        if (first && typeof first === "object") {
+          const firstObj = first as Record<string, unknown>;
+          if (typeof firstObj["defaultMessage"] === "string") return firstObj["defaultMessage"];
+          if (typeof firstObj["message"] === "string") return firstObj["message"];
+        }
       }
+
       for (const key of ["detail", "message", "error", "title"]) {
         const v = data[key];
         if (typeof v === "string" && v.trim()) return v;
       }
     }
+
     if (error.response.status === 403) return "Você não tem permissão para esta ação.";
     if (error.response.status === 404) return "Registro não encontrado.";
   }
