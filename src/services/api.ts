@@ -4,8 +4,11 @@ import { tokenStorage } from "./tokenStorage";
 
 export const API_URL: string = import.meta.env.VITE_API_URL || "https://delivery-club.onrender.com";
 
-/** Rotas públicas de autenticação: um 401 aqui significa credenciais inválidas, não sessão expirada. */
-const AUTH_ROUTES = ["/api/auth/login", "/api/auth/register"];
+/**
+ * Rotas de autenticação em que um 401 NÃO significa "sessão expirada":
+ * login/cadastro (credenciais inválidas) e logout (o token já era inválido; a sessão local já foi encerrada).
+ */
+const AUTH_ROUTES = ["/api/auth/login", "/api/auth/register", "/api/auth/logout"];
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -71,6 +74,15 @@ export function getApiErrorMessage(error: unknown, fallback = "Algo deu errado. 
     if (typeof data === "string" && data.trim()) return data;
 
     if (data && typeof data === "object") {
+      // ProblemDetail da API: { detail: "Dados inválidos", fields: { campo: "mensagem" } }
+      const fields = data["fields"];
+      if (fields && typeof fields === "object") {
+        const messages = Object.values(fields as Record<string, unknown>).filter(
+          (m): m is string => typeof m === "string" && m.trim() !== "",
+        );
+        if (messages.length) return messages.join(" · ");
+      }
+
       const errors = data["errors"];
       if (Array.isArray(errors) && errors.length) {
         const first = errors[0];

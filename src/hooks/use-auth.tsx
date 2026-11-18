@@ -58,8 +58,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
+    // Guarda o token antes de limpar a sessão: a revogação no servidor roda "em segundo plano",
+    // então a tela não espera (e não trava se a API do Render estiver acordando).
+    const token = tokenStorage.getToken();
     tokenStorage.clear();
     setUserState(null);
+    if (token) {
+      authService.logout(token).catch(() => undefined);
+    }
     queryClient.removeQueries({ queryKey: ["me"] });
     queryClient.removeQueries({ queryKey: ["coupons"] });
     queryClient.removeQueries({ queryKey: ["admin"] });

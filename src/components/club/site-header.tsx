@@ -27,10 +27,12 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
     setOpen(false);
-    navigate({ to: "/" });
+    // Primeiro sai da rota (protegida ou não) e SÓ DEPOIS limpa a sessão: assim nenhuma guarda de rota
+    // (RequireAuth) enxerga o "sem usuário" enquanto ainda está montada e não disputa o redirecionamento.
+    await navigate({ to: "/", replace: true });
+    logout();
   };
 
   const links = (
@@ -65,6 +67,7 @@ export function SiteHeader() {
           {!ready ? (
             <div className="h-9 w-24" aria-hidden />
           ) : user ? (
+            <>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-2 rounded-full border-2 border-ink bg-card py-1 pl-1 pr-3 shadow-pop-sm transition-transform hover:-translate-y-0.5">
@@ -101,6 +104,10 @@ export function SiteHeader() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <Button variant="ghost" className="hidden md:inline-flex" onClick={handleLogout}>
+              <LogOut /> Sair
+            </Button>
+            </>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Button variant="ghost" asChild>
