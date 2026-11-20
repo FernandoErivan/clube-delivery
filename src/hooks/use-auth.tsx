@@ -40,7 +40,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         })
         .catch(() => undefined);
     }
-    return onUnauthorized(() => setUserState(null));
+    const unsubscribe = onUnauthorized(() => setUserState(null));
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   const login = useCallback(async (body: LoginRequest) => {
