@@ -18,6 +18,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { getApiErrorMessage } from "@/services/api";
 import { establishmentService } from "@/services/establishmentService";
 import type { EstablishmentResponse } from "@/services/types";
+import { definedOnly } from "@/lib/params";
 
 export const Route = createFileRoute("/admin/estabelecimentos")({
   component: AdminEstablishments,
@@ -34,13 +35,13 @@ function AdminEstablishments() {
   const debouncedName = useDebounced(name);
   const debouncedCategory = useDebounced(category);
 
-  const params = {
+  const params = definedOnly({
     name: debouncedName.trim() || undefined,
     category: debouncedCategory.trim() || undefined,
     page,
     size: 15,
     sort: ["name,ASC"],
-  };
+  });
   const list = useQuery({
     queryKey: ["establishments", "admin", params],
     queryFn: () => establishmentService.list(params),

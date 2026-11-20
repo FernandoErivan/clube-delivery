@@ -24,6 +24,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getApiErrorMessage } from "@/services/api";
 import { couponService } from "@/services/couponService";
 import type { CouponResponse, CouponStatus } from "@/services/types";
+import { definedOnly } from "@/lib/params";
 
 export const Route = createFileRoute("/_authenticated/meus-cupons")({
   head: () => ({
@@ -48,12 +49,12 @@ function MyCouponsPage() {
   const [page, setPage] = useState(0);
   const [confirm, setConfirm] = useState<CouponResponse | null>(null);
 
-  const params = {
+  const params = definedOnly({
     status: filter === "ALL" ? undefined : filter,
     page,
     size: 10,
     sort: ["createdAt,DESC"],
-  };
+  });
   const coupons = useQuery({
     queryKey: ["coupons", params],
     queryFn: () => couponService.myCoupons(params),

@@ -103,7 +103,7 @@ describe("guarda de autenticação e logout (regressão do laço infinito em /ad
     }
   });
 
-  it("sair estando em /admin leva para a página inicial, limpa a sessão e revoga o token", async () => {
+  it("sair estando em /admin leva para /saiu, limpa a sessão e revoga o token", async () => {
     const { router, state, requests } = mountApp("/admin", true);
     await screen.findByText("Indicadores do clube", {}, { timeout: 5000 });
     const navigationsBeforeLogout = state.navigations; // a carga inicial da página também conta
@@ -114,8 +114,8 @@ describe("guarda de autenticação e logout (regressão do laço infinito em /ad
     await settle();
 
     expect(state.loopDetected).toBe(false);
-    expect(state.navigations - navigationsBeforeLogout).toBeLessThanOrEqual(2); // só a ida para "/"
-    expect(router.state.location.pathname).toBe("/"); // sem passar por /login?redirect=...
+    expect(state.navigations - navigationsBeforeLogout).toBeLessThanOrEqual(2); // só a ida para "/saiu"
+    expect(router.state.location.pathname).toBe("/saiu"); // sem passar por /login?redirect=...
     const logoutCall = requests.find((r) => r.url === "/api/auth/logout");
     expect(logoutCall?.method).toBe("POST");
     expect(logoutCall?.authorization).toBe("Bearer token-do-admin");

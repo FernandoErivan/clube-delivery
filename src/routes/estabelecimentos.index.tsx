@@ -12,6 +12,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useEstablishmentOptions } from "@/hooks/use-establishment-options";
 import { cn } from "@/lib/utils";
 import { establishmentService } from "@/services/establishmentService";
+import { definedOnly } from "@/lib/params";
 
 export const Route = createFileRoute("/estabelecimentos/")({
   head: () => ({
@@ -40,13 +41,13 @@ function EstablishmentsPage() {
   const debouncedName = useDebounced(name);
   const { categories } = useEstablishmentOptions();
 
-  const params = {
+  const params = definedOnly({
     name: debouncedName.trim() || undefined,
     category,
     page,
     size: 18,
     sort: ["name,ASC"],
-  };
+  });
   const query = useQuery({
     queryKey: ["establishments", params],
     queryFn: () => establishmentService.list(params),

@@ -13,8 +13,8 @@ export function EstablishmentAvatar({
   className,
 }: {
   name: string;
-  imageUrl?: string;
-  className?: string;
+  imageUrl?: string | undefined;
+  className?: string | undefined;
 }) {
   const tone = tones[(name.charCodeAt(0) || 0) % tones.length];
   if (imageUrl) {
