@@ -177,6 +177,7 @@ export interface TopPromotion {
 export interface DashboardResponse {
   generatedAt: DateTimeString;
   totalUsers: number;
+  totalEstablishments: number;
   activePromotions: number;
   couponsRedeemed: number;
   couponsUsed: number;

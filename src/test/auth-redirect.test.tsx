@@ -13,6 +13,7 @@ const ADMIN = { id: 1, name: "Administrador", email: "admin@clubedelivery.com", 
 const DASHBOARD = {
   generatedAt: "2026-11-10T12:00:00Z",
   totalUsers: 3,
+  totalEstablishments: 7,
   activePromotions: 2,
   couponsRedeemed: 1,
   couponsUsed: 0,
@@ -119,6 +120,15 @@ describe("guarda de autenticação e logout (regressão do laço infinito em /ad
     const logoutCall = requests.find((r) => r.url === "/api/auth/logout");
     expect(logoutCall?.method).toBe("POST");
     expect(logoutCall?.authorization).toBe("Bearer token-do-admin");
+  });
+
+  it("o painel mostra o total de estabelecimentos cadastrados", async () => {
+    mountApp("/admin", true);
+
+    const label = await screen.findByText("Estabelecimentos", { selector: "p" }, { timeout: 5000 });
+
+    // o valor vem logo abaixo do rótulo, dentro do mesmo cartão
+    expect(label.parentElement).toHaveTextContent("7");
   });
 
   it("quem já está logado continua acessando /admin normalmente", async () => {

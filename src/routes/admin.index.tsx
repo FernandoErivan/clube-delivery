@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Percent, RefreshCw, Tags, Ticket, TicketCheck, Users } from "lucide-react";
+import { Percent, RefreshCw, Store, Tags, Ticket, TicketCheck, Users } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { PageHeader } from "@/components/club/page-header";
@@ -48,8 +48,9 @@ function AdminDashboard() {
         <ErrorState error={dashboard.error} onRetry={() => dashboard.refetch()} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             <Stat label="Usuários" value={numberFmt.format(dashboard.data.totalUsers)} icon={<Users className="size-5" />} tone="bg-highlight text-highlight-foreground" />
+            <Stat label="Estabelecimentos" value={numberFmt.format(dashboard.data.totalEstablishments)} icon={<Store className="size-5" />} tone="bg-secondary text-secondary-foreground" />
             <Stat label="Promoções ativas" value={numberFmt.format(dashboard.data.activePromotions)} icon={<Tags className="size-5" />} tone="bg-primary text-primary-foreground" />
             <Stat label="Cupons resgatados" value={numberFmt.format(dashboard.data.couponsRedeemed)} icon={<Ticket className="size-5" />} tone="bg-accent text-accent-foreground" />
             <Stat label="Cupons utilizados" value={numberFmt.format(dashboard.data.couponsUsed)} icon={<TicketCheck className="size-5" />} tone="bg-success text-success-foreground" />
