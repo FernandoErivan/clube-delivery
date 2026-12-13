@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as SaiuRouteImport } from './routes/saiu'
 import { Route as AuthenticatedMeusCuponsRouteImport } from './routes/_authenticated.meus-cupons'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated.perfil'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -45,6 +46,11 @@ const CadastroRoute = CadastroRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaiuRoute = SaiuRouteImport.update({
+  id: '/saiu',
+  path: '/saiu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedMeusCuponsRoute = AuthenticatedMeusCuponsRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/cadastro': typeof CadastroRoute
   '/login': typeof LoginRoute
+  '/saiu': typeof SaiuRoute
   '/meus-cupons': typeof AuthenticatedMeusCuponsRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/login': typeof LoginRoute
+  '/saiu': typeof SaiuRoute
   '/meus-cupons': typeof AuthenticatedMeusCuponsRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/cadastro': typeof CadastroRoute
   '/login': typeof LoginRoute
+  '/saiu': typeof SaiuRoute
   '/_authenticated/meus-cupons': typeof AuthenticatedMeusCuponsRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cadastro'
     | '/login'
+    | '/saiu'
     | '/meus-cupons'
     | '/perfil'
     | '/admin/estabelecimentos'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cadastro'
     | '/login'
+    | '/saiu'
     | '/meus-cupons'
     | '/perfil'
     | '/admin/estabelecimentos'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cadastro'
     | '/login'
+    | '/saiu'
     | '/_authenticated/meus-cupons'
     | '/_authenticated/perfil'
     | '/admin/estabelecimentos'
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   CadastroRoute: typeof CadastroRoute
   LoginRoute: typeof LoginRoute
+  SaiuRoute: typeof SaiuRoute
   EstabelecimentosIdRoute: typeof EstabelecimentosIdRoute
   PromocoesIdRoute: typeof PromocoesIdRoute
   EstabelecimentosIndexRoute: typeof EstabelecimentosIndexRoute
@@ -222,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saiu': {
+      id: '/saiu'
+      path: '/saiu'
+      fullPath: '/saiu'
+      preLoaderRoute: typeof SaiuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/meus-cupons': {
@@ -317,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   CadastroRoute: CadastroRoute,
   LoginRoute: LoginRoute,
+  SaiuRoute: SaiuRoute,
   EstabelecimentosIdRoute: EstabelecimentosIdRoute,
   PromocoesIdRoute: PromocoesIdRoute,
   EstabelecimentosIndexRoute: EstabelecimentosIndexRoute,

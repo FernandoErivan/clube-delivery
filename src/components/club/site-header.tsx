@@ -31,7 +31,7 @@ export function SiteHeader() {
     setOpen(false);
     // Primeiro sai da rota (protegida ou não) e SÓ DEPOIS limpa a sessão: assim nenhuma guarda de rota
     // (RequireAuth) enxerga o "sem usuário" enquanto ainda está montada e não disputa o redirecionamento.
-    await navigate({ to: "/", replace: true });
+    await navigate({ to: "/saiu", replace: true });
     logout();
   };
 

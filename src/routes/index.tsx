@@ -21,6 +21,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useEstablishmentOptions } from "@/hooks/use-establishment-options";
 import { promotionService } from "@/services/promotionService";
+import { definedOnly } from "@/lib/params";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,14 +56,14 @@ function Index() {
 
   const { establishments, categories } = useEstablishmentOptions();
 
-  const params = {
+  const params = definedOnly({
     q: debouncedQ.trim() || undefined,
     category: category === ALL ? undefined : category,
     establishmentId: establishmentId === ALL ? undefined : Number(establishmentId),
     page,
     size: 12,
     sort: ["expiresAt,ASC"],
-  };
+  });
 
   const promotions = useQuery({
     queryKey: ["promotions", params],

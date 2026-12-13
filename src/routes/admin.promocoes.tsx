@@ -28,6 +28,7 @@ import { formatDate, promotionStatusLabel } from "@/lib/format";
 import { adminService } from "@/services/adminService";
 import { getApiErrorMessage } from "@/services/api";
 import type { PromotionResponse, PromotionStatus } from "@/services/types";
+import { definedOnly } from "@/lib/params";
 
 export const Route = createFileRoute("/admin/promocoes")({
   component: AdminPromotions,
@@ -52,14 +53,14 @@ function AdminPromotions() {
   const [deleting, setDeleting] = useState<PromotionResponse | null>(null);
   const debouncedQ = useDebounced(q);
 
-  const params = {
+  const params = definedOnly({
     q: debouncedQ.trim() || undefined,
     status: status === ALL ? undefined : (status as PromotionStatus),
     establishmentId: establishmentId === ALL ? undefined : Number(establishmentId),
     page,
     size: 15,
     sort: ["createdAt,DESC"],
-  };
+  });
   const list = useQuery({
     queryKey: ["admin", "promotions", params],
     queryFn: () => adminService.listPromotions(params),
