@@ -69,7 +69,7 @@ function LoginPage() {
               <FormItem>
                 <FormLabel>E-mail</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder="voce@email.com" className="h-11" {...field} />
+                  <Input type="email" autoComplete="email" placeholder="seu@email.com" className="h-11" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

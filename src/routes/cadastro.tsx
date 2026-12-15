@@ -84,7 +84,7 @@ function RegisterPage() {
               <FormItem>
                 <FormLabel>E-mail</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder="voce@email.com" className="h-11" {...field} />
+                  <Input type="email" autoComplete="email" placeholder="seu@email.com" className="h-11" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -97,7 +97,7 @@ function RegisterPage() {
               <FormItem>
                 <FormLabel>Telefone</FormLabel>
                 <FormControl>
-                  <Input type="tel" autoComplete="tel" placeholder="(11) 98765-4321" className="h-11" {...field} />
+                  <Input type="tel" autoComplete="tel" placeholder="(81) 98765-4321" className="h-11" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
