@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as EsqueciSenhaRouteImport } from './routes/esqueci-senha'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SaiuRouteImport } from './routes/saiu'
 import { Route as AuthenticatedMeusCuponsRouteImport } from './routes/_authenticated.meus-cupons'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated.perfil'
@@ -43,9 +45,19 @@ const CadastroRoute = CadastroRouteImport.update({
   path: '/cadastro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsqueciSenhaRoute = EsqueciSenhaRouteImport.update({
+  id: '/esqueci-senha',
+  path: '/esqueci-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SaiuRoute = SaiuRouteImport.update({
@@ -98,7 +110,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/cadastro': typeof CadastroRoute
+  '/esqueci-senha': typeof EsqueciSenhaRoute
   '/login': typeof LoginRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/saiu': typeof SaiuRoute
   '/meus-cupons': typeof AuthenticatedMeusCuponsRoute
   '/perfil': typeof AuthenticatedPerfilRoute
@@ -112,7 +126,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
+  '/esqueci-senha': typeof EsqueciSenhaRoute
   '/login': typeof LoginRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/saiu': typeof SaiuRoute
   '/meus-cupons': typeof AuthenticatedMeusCuponsRoute
   '/perfil': typeof AuthenticatedPerfilRoute
@@ -129,7 +145,9 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/cadastro': typeof CadastroRoute
+  '/esqueci-senha': typeof EsqueciSenhaRoute
   '/login': typeof LoginRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/saiu': typeof SaiuRoute
   '/_authenticated/meus-cupons': typeof AuthenticatedMeusCuponsRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
@@ -146,7 +164,9 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cadastro'
+    | '/esqueci-senha'
     | '/login'
+    | '/redefinir-senha'
     | '/saiu'
     | '/meus-cupons'
     | '/perfil'
@@ -160,7 +180,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cadastro'
+    | '/esqueci-senha'
     | '/login'
+    | '/redefinir-senha'
     | '/saiu'
     | '/meus-cupons'
     | '/perfil'
@@ -176,7 +198,9 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/admin'
     | '/cadastro'
+    | '/esqueci-senha'
     | '/login'
+    | '/redefinir-senha'
     | '/saiu'
     | '/_authenticated/meus-cupons'
     | '/_authenticated/perfil'
@@ -193,7 +217,9 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   CadastroRoute: typeof CadastroRoute
+  EsqueciSenhaRoute: typeof EsqueciSenhaRoute
   LoginRoute: typeof LoginRoute
+  RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SaiuRoute: typeof SaiuRoute
   EstabelecimentosIdRoute: typeof EstabelecimentosIdRoute
   PromocoesIdRoute: typeof PromocoesIdRoute
@@ -230,11 +256,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CadastroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/esqueci-senha': {
+      id: '/esqueci-senha'
+      path: '/esqueci-senha'
+      fullPath: '/esqueci-senha'
+      preLoaderRoute: typeof EsqueciSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redefinir-senha': {
+      id: '/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/saiu': {
@@ -336,7 +376,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   CadastroRoute: CadastroRoute,
+  EsqueciSenhaRoute: EsqueciSenhaRoute,
   LoginRoute: LoginRoute,
+  RedefinirSenhaRoute: RedefinirSenhaRoute,
   SaiuRoute: SaiuRoute,
   EstabelecimentosIdRoute: EstabelecimentosIdRoute,
   PromocoesIdRoute: PromocoesIdRoute,
