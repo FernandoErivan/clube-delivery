@@ -16,21 +16,38 @@ export const phoneField = z
   .min(1, "Informe seu telefone")
   .regex(PHONE_PATTERN, "Telefone inválido. Ex.: (11) 98765-4321");
 
+/** Mesma regra do cadastro e da redefinição de senha (RegisterRequest / ResetPasswordRequest). */
+export const passwordField = z
+  .string()
+  .min(8, "A senha precisa ter pelo menos 8 caracteres")
+  .max(72, "Máximo de 72 caracteres")
+  .regex(PASSWORD_PATTERN, "Use letras e números na senha");
+
+export const emailField = z
+  .string()
+  .trim()
+  .min(1, "Informe seu e-mail")
+  .max(160, "Máximo de 160 caracteres")
+  .email("E-mail inválido");
+
 export const registerSchema = z.object({
   name: nameField,
-  email: z
-    .string()
-    .trim()
-    .min(1, "Informe seu e-mail")
-    .max(160, "Máximo de 160 caracteres")
-    .email("E-mail inválido"),
+  email: emailField,
   phone: phoneField,
-  password: z
-    .string()
-    .min(8, "A senha precisa ter pelo menos 8 caracteres")
-    .max(72, "Máximo de 72 caracteres")
-    .regex(PASSWORD_PATTERN, "Use letras e números na senha"),
+  password: passwordField,
 });
+
+export const forgotPasswordSchema = z.object({ email: emailField });
+
+export const resetPasswordSchema = z
+  .object({
+    newPassword: passwordField,
+    confirmPassword: z.string().min(1, "Confirme a nova senha"),
+  })
+  .refine((v) => v.newPassword === v.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "As senhas não coincidem",
+  });
 
 export const profileSchema = z.object({ name: nameField, phone: phoneField });
 

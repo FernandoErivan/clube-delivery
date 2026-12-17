@@ -14,8 +14,8 @@ import { safeRedirect } from "@/lib/validation";
 import { getApiErrorMessage } from "@/services/api";
 
 export const Route = createFileRoute("/login")({
-  validateSearch: (search: Record<string, unknown>): { redirect?: string | undefined } => ({
-    redirect: typeof search["redirect"] === "string" ? search["redirect"] : undefined,
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
+    redirect: typeof search.redirect === "string" ? search.redirect : undefined,
   }),
   head: () => ({
     meta: [
@@ -88,6 +88,11 @@ function LoginPage() {
               </FormItem>
             )}
           />
+          <div className="-mt-1 text-right">
+            <Link to="/esqueci-senha" className="text-sm font-semibold text-primary hover:underline">
+              Esqueci minha senha
+            </Link>
+          </div>
           <Button type="submit" variant="hero" size="lg" className="w-full" disabled={submitting}>
             {submitting ? "Entrando..." : "Entrar"}
           </Button>

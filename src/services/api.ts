@@ -6,9 +6,16 @@ export const API_URL: string = import.meta.env.VITE_API_URL || "https://delivery
 
 /**
  * Rotas de autenticação em que um 401 NÃO significa "sessão expirada":
- * login/cadastro (credenciais inválidas) e logout (o token já era inválido; a sessão local já foi encerrada).
+ * login/cadastro (credenciais inválidas), logout (o token já era inválido; a sessão local já foi encerrada)
+ * e recuperação de senha (rotas públicas, usadas por quem não está logado).
  */
-const AUTH_ROUTES = ["/api/auth/login", "/api/auth/register", "/api/auth/logout"];
+const AUTH_ROUTES = [
+  "/api/auth/login",
+  "/api/auth/register",
+  "/api/auth/logout",
+  "/api/auth/forgot-password",
+  "/api/auth/reset-password",
+];
 
 export const api = axios.create({
   baseURL: API_URL,
