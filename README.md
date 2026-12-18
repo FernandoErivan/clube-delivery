@@ -2,19 +2,19 @@
 
 siga as instruções do arquivo em anexo para criação do front-end do Clube Delivery
 
-This project was built with [Lovable](https://lovable.dev).
+Este projeto foi criado com o [Lovable](https://lovable.dev).
 
-## Build with Lovable
+## Crie com o Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ff3fd91c-beb1-42de-9ca2-1a25667c5297).
+Continue desenvolvendo este projeto no [Lovable editor](https://lovable.dev/projects/ff3fd91c-beb1-42de-9ca2-1a25667c5297).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- **Entregue rápido**:  descreva o que você deseja construir e o Lovable cuida do código.
+- **Mantenha a sincronia**: cada alteração feita no Lovable é enviada diretamente para este repositório.
+- **Propriedade total**: este código é seu. Faça o push para a branch `main` no GitHub e suas alterações serão sincronizadas de volta com o Lovable, prontas para o seu próximo comando.
 
-## Development
+## Desenvolvimento
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefere trabalhar localmente? Você precisará do Node.js e do npm — [Instale com nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
