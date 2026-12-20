@@ -174,7 +174,7 @@ function AdminPromotions() {
                   <TableRow key={p.id}>
                     <TableCell className="max-w-64">
                       <p className="truncate font-semibold">{p.title}</p>
-                      <p className="truncate text-xs text-muted-foreground md:hidden">{p.establishment.name}</p>
+                      <p className="truncate text-sm text-muted-foreground md:hidden">{p.establishment.name}</p>
                     </TableCell>
                     <TableCell className="hidden text-muted-foreground md:table-cell">{p.establishment.name}</TableCell>
                     <TableCell className="text-right font-display font-extrabold text-primary">{p.discountPercent}%</TableCell>

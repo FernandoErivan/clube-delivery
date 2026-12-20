@@ -79,7 +79,7 @@ function PromotionDetail() {
         <Link to="/"><ArrowLeft /> Promoções</Link>
       </Button>
 
-      <div className="grid overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-pop-lg md:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-pop-lg md:grid-cols-[1fr_320px]">
         <div className="p-6 sm:p-10">
           <Link
             to="/estabelecimentos/$id"
@@ -97,18 +97,18 @@ function PromotionDetail() {
           {p.description && <p className="mt-4 text-lg text-muted-foreground">{p.description}</p>}
 
           <div className="mt-6 flex flex-wrap gap-2">
-            <Badge variant={p.available ? "success" : "muted"}>
+            <Badge variant={p.available ? "success" : "muted"} className="px-3 py-1 text-sm">
               {p.available ? "Disponível para resgate" : promotionStatusLabel[p.status]}
             </Badge>
-            <Badge variant="outline">{expiresLabel(p.expiresAt)}</Badge>
+            <Badge variant="outline" className="px-3 py-1 text-sm">{expiresLabel(p.expiresAt)}</Badge>
           </div>
 
           <dl className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="flex gap-3 rounded-2xl bg-muted p-4">
               <CalendarClock className="mt-0.5 size-5 text-primary" />
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Validade</dt>
-                <dd className="text-sm font-semibold">
+                <dt className="text-sm font-semibold text-muted-foreground">Validade</dt>
+                <dd className="text-base font-semibold">
                   {formatDateTime(p.startsAt)} <br /> até {formatDateTime(p.expiresAt)}
                 </dd>
               </div>
@@ -116,8 +116,8 @@ function PromotionDetail() {
             <div className="flex gap-3 rounded-2xl bg-muted p-4">
               <Users className="mt-0.5 size-5 text-primary" />
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Cupons</dt>
-                <dd className="text-sm font-semibold">
+                <dt className="text-sm font-semibold text-muted-foreground">Cupons</dt>
+                <dd className="text-base font-semibold">
                   {limited
                     ? `${p.remainingRedemptions ?? 0} de ${p.maxRedemptions} restantes`
                     : "Ilimitados"}
@@ -127,9 +127,9 @@ function PromotionDetail() {
           </dl>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-6 border-t-2 border-dashed border-ink bg-primary p-8 text-center text-primary-foreground md:border-l-2 md:border-t-0">
+        <div className="flex flex-col items-center justify-center gap-6 border-t-2 border-dashed border-ink bg-primary p-6 text-center text-primary-foreground sm:p-8 md:border-l-2 md:border-t-0">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] opacity-80">Você ganha</p>
+            <p className="text-xl font-bold">Você ganha</p>
             <p className="font-display text-8xl font-extrabold leading-none">
               {p.discountPercent}<span className="text-5xl">%</span>
             </p>
@@ -140,29 +140,29 @@ function PromotionDetail() {
             <Button
               variant="sticker"
               size="xl"
-              className="w-full"
+              className="w-full whitespace-normal py-3"
               disabled={!p.available || redeem.isPending}
               onClick={() => redeem.mutate()}
             >
-              <Gift /> {redeem.isPending ? "Resgatando..." : p.available ? "Resgatar cupom" : "Indisponível"}
+              <Gift /> {redeem.isPending ? "Pegando..." : p.available ? "Pegar cupom" : "Indisponível"}
             </Button>
           ) : (
             <div className="flex w-full flex-col gap-2">
-              <Button variant="sticker" size="xl" className="w-full" asChild>
+              <Button variant="sticker" size="xl" className="w-full whitespace-normal py-3" asChild>
                 <Link to="/login" search={{ redirect: location.href }}>
-                  <Gift /> Entrar para resgatar
+                  <Gift /> Entrar e pegar cupom
                 </Link>
               </Button>
-              <p className="text-xs opacity-80">Um cupom por pessoa em cada promoção.</p>
             </div>
           )}
+          <p className="text-base font-semibold">Um cupom por pessoa em cada promoção.</p>
         </div>
       </div>
 
       <Dialog open={!!redeemed} onOpenChange={(o) => !o && setRedeemed(null)}>
         <DialogContent className="max-w-xl border-2 border-ink">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl">Cupom resgatado! 🎉</DialogTitle>
+            <DialogTitle className="font-display text-2xl">Pronto! Seu cupom está salvo 🎉</DialogTitle>
             <DialogDescription>
               Copie o código e use no seu pedido. Ele também fica salvo em Meus cupons.
             </DialogDescription>

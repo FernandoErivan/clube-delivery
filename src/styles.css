@@ -76,38 +76,38 @@
   --card-foreground: oklch(0.24 0.035 40);
   --popover: oklch(0.993 0.008 85);
   --popover-foreground: oklch(0.24 0.035 40);
-  --primary: oklch(0.62 0.205 33);
+  --primary: oklch(0.57 0.2 33);
   --primary-foreground: oklch(0.985 0.012 85);
   --secondary: oklch(0.93 0.035 80);
   --secondary-foreground: oklch(0.28 0.04 40);
   --muted: oklch(0.945 0.022 80);
-  --muted-foreground: oklch(0.5 0.035 50);
+  --muted-foreground: oklch(0.46 0.035 50);
   --accent: oklch(0.92 0.06 85);
   --accent-foreground: oklch(0.26 0.04 40);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.985 0.012 85);
-  --success: oklch(0.56 0.13 150);
+  --success: oklch(0.52 0.13 150);
   --success-foreground: oklch(0.985 0.012 85);
   --highlight: oklch(0.86 0.155 88);
   --highlight-foreground: oklch(0.26 0.05 50);
   --ink: oklch(0.26 0.04 40);
   --ink-foreground: oklch(0.975 0.018 85);
   --border: oklch(0.87 0.03 70);
-  --input: oklch(0.85 0.03 70);
-  --ring: oklch(0.62 0.205 33);
-  --chart-1: oklch(0.62 0.205 33);
+  --input: oklch(0.62 0.04 60);
+  --ring: oklch(0.57 0.2 33);
+  --chart-1: oklch(0.57 0.2 33);
   --chart-2: oklch(0.56 0.13 150);
   --chart-3: oklch(0.86 0.155 88);
   --chart-4: oklch(0.45 0.12 15);
   --chart-5: oklch(0.7 0.12 60);
   --sidebar: oklch(0.96 0.02 80);
   --sidebar-foreground: oklch(0.24 0.035 40);
-  --sidebar-primary: oklch(0.62 0.205 33);
+  --sidebar-primary: oklch(0.57 0.2 33);
   --sidebar-primary-foreground: oklch(0.985 0.012 85);
   --sidebar-accent: oklch(0.92 0.06 85);
   --sidebar-accent-foreground: oklch(0.26 0.04 40);
   --sidebar-border: oklch(0.87 0.03 70);
-  --sidebar-ring: oklch(0.62 0.205 33);
+  --sidebar-ring: oklch(0.57 0.2 33);
 
   --gradient-hero: radial-gradient(
       120% 90% at 100% 0%,
@@ -151,6 +151,12 @@
 }
 
 @layer base {
+  /* Fonte-base um pouco maior (17px): todos os tamanhos em rem acompanham. */
+  html {
+    font-size: 106.25%;
+    scroll-padding-top: 5rem;
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -217,4 +223,28 @@
   background-image: radial-gradient(circle at 8px 100%, var(--card) 6px, transparent 6.5px);
   background-size: 16px 16px;
   background-repeat: repeat-x;
+}
+
+/* Foco de teclado bem visível (3px, cor marrom do logo). Fora de @layer de propósito:
+   assim vale mesmo nos componentes que têm "focus-visible:outline-none". */
+:where(a, button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Quem pediu menos movimento no sistema não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Espaço para a barra de abas fixa do celular não cobrir o fim da página. */
+@utility pb-tabbar {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }

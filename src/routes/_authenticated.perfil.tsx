@@ -91,7 +91,7 @@ function ProfilePage() {
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail</Label>
                 <Input id="email" value={me.data.email} disabled className="h-11" />
-                <p className="text-xs text-muted-foreground">O e-mail não pode ser alterado.</p>
+                <p className="text-sm text-muted-foreground">O e-mail não pode ser alterado.</p>
               </div>
               <FormField
                 control={form.control}

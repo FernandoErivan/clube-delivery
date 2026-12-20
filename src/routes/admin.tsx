@@ -18,26 +18,26 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
+// Item ativo (aria-current="page"): fundo marrom + texto creme. Os demais: texto escuro.
 const tab =
-  "flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
-const tabActive = "bg-ink text-ink-foreground hover:bg-ink hover:text-ink-foreground";
+  "flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-base font-semibold transition-colors aria-[current=page]:bg-ink aria-[current=page]:text-ink-foreground [&:not([aria-current='page'])]:text-foreground [&:not([aria-current='page'])]:hover:bg-accent";
 
 function AdminLayout() {
   return (
     <RequireAuth role="ADMIN">
       <div className="border-b-2 border-ink bg-card">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6">
-          <span className="mr-2 hidden rounded-md bg-primary px-2 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground sm:inline">
+          <span className="mr-2 hidden rounded-md bg-primary px-2 py-1 text-sm font-bold uppercase tracking-wider text-primary-foreground sm:inline">
             Admin
           </span>
-          <Link to="/admin" className={tab} activeProps={{ className: tabActive }} activeOptions={{ exact: true }}>
-            <BarChart3 className="size-4" /> Indicadores
+          <Link to="/admin" className={tab} activeOptions={{ exact: true }}>
+            <BarChart3 className="size-5" /> Indicadores
           </Link>
-          <Link to="/admin/promocoes" className={tab} activeProps={{ className: tabActive }}>
-            <Tags className="size-4" /> Promoções
+          <Link to="/admin/promocoes" className={tab}>
+            <Tags className="size-5" /> Promoções
           </Link>
-          <Link to="/admin/estabelecimentos" className={tab} activeProps={{ className: tabActive }}>
-            <Store className="size-4" /> Estabelecimentos
+          <Link to="/admin/estabelecimentos" className={tab}>
+            <Store className="size-5" /> Estabelecimentos
           </Link>
         </div>
       </div>

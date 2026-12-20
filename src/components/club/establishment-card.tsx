@@ -23,7 +23,7 @@ export function EstablishmentCard({ establishment, index = 0 }: { establishment:
           <h3 className="truncate text-base font-bold">{establishment.name}</h3>
           <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
         </div>
-        <span className="mt-1 inline-block rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">
+        <span className="mt-1 inline-block rounded-full bg-accent px-2 py-0.5 text-sm font-semibold text-accent-foreground">
           {establishment.category}
         </span>
         {establishment.description && (

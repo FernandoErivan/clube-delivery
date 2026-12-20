@@ -58,7 +58,7 @@ export function CouponTicket({
         >
           {coupon.promotion.title}
         </Link>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <dt>Resgatado em</dt>
           <dd className="text-right font-medium text-foreground sm:text-left">{formatDateTime(coupon.redeemedAt)}</dd>
           {coupon.usedAt ? (

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search, Store } from "lucide-react";
 import { useState } from "react";
 
+import { CategoryChips } from "@/components/club/category-chips";
 import { EstablishmentCard } from "@/components/club/establishment-card";
 import { PageHeader } from "@/components/club/page-header";
 import { PaginationBar } from "@/components/club/pagination-bar";
@@ -10,19 +11,18 @@ import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/club/stat
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useEstablishmentOptions } from "@/hooks/use-establishment-options";
-import { cn } from "@/lib/utils";
 import { establishmentService } from "@/services/establishmentService";
 import { definedOnly } from "@/lib/params";
 
 export const Route = createFileRoute("/estabelecimentos/")({
   head: () => ({
     meta: [
-      { title: "Estabelecimentos parceiros — Clube Delivery" },
+      { title: "Restaurantes parceiros — Clube Delivery" },
       {
         name: "description",
         content: "Conheça os restaurantes e lojas parceiras do Clube Delivery e veja suas promoções.",
       },
-      { property: "og:title", content: "Estabelecimentos parceiros — Clube Delivery" },
+      { property: "og:title", content: "Restaurantes parceiros — Clube Delivery" },
       {
         property: "og:description",
         content: "Restaurantes e lojas onde você usa os cupons do Clube Delivery.",
@@ -54,24 +54,16 @@ function EstablishmentsPage() {
     placeholderData: keepPreviousData,
   });
 
-  const chip = (active: boolean) =>
-    cn(
-      "rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-all",
-      active
-        ? "border-ink bg-ink text-ink-foreground shadow-pop-sm"
-        : "border-border bg-card hover:border-ink",
-    );
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <PageHeader
         eyebrow="Parceiros"
-        title="Estabelecimentos"
+        title="Restaurantes"
         description="Restaurantes e lojas onde seus cupons valem desconto."
       />
 
-      <div className="mb-4 relative max-w-md">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="relative mb-4 max-w-xl">
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
         <Input
           value={name}
           onChange={(e) => {
@@ -79,29 +71,26 @@ function EstablishmentsPage() {
             setPage(0);
           }}
           placeholder="Buscar pelo nome..."
-          className="h-11 border-2 border-ink pl-9 shadow-pop-sm"
+          className="h-12 border-ink pl-10 shadow-pop-sm"
           aria-label="Buscar estabelecimentos"
         />
       </div>
-      {categories.length > 0 && (
-        <div className="mb-8 flex flex-wrap gap-2">
-          <button className={chip(!category)} onClick={() => { setCategory(undefined); setPage(0); }}>
-            Todos
-          </button>
-          {categories.map((c) => (
-            <button key={c} className={chip(category === c)} onClick={() => { setCategory(c); setPage(0); }}>
-              {c}
-            </button>
-          ))}
-        </div>
-      )}
+      <CategoryChips
+        className="mb-6"
+        categories={categories}
+        value={category}
+        onChange={(c) => {
+          setCategory(c);
+          setPage(0);
+        }}
+      />
 
       {query.isPending ? (
         <CardGridSkeleton />
       ) : query.isError ? (
         <ErrorState error={query.error} onRetry={() => query.refetch()} />
       ) : query.data.content.length === 0 ? (
-        <EmptyState icon={<Store className="size-7" />} title="Nenhum estabelecimento encontrado" description="Ajuste a busca ou escolha outra categoria." />
+        <EmptyState icon={<Store className="size-7" />} title="Nenhum restaurante encontrado" description="Ajuste a busca ou escolha outra categoria." />
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

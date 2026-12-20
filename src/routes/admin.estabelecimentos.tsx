@@ -112,7 +112,7 @@ function AdminEstablishments() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">{e.category}</span>
+                      <span className="rounded-full bg-accent px-2 py-0.5 text-sm font-semibold text-accent-foreground">{e.category}</span>
                     </TableCell>
                     <TableCell className="hidden max-w-md truncate text-sm text-muted-foreground md:table-cell">
                       {e.description || "—"}

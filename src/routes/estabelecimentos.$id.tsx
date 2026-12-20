@@ -54,7 +54,7 @@ function EstablishmentDetail() {
             className="size-24 shrink-0 text-4xl sm:size-28"
           />
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
               <Tag className="size-3" /> {establishment.data.category}
             </span>
             <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{establishment.data.name}</h1>
