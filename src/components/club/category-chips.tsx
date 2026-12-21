@@ -1,29 +1,5 @@
+import { categoryEmoji } from "@/lib/categories";
 import { cn } from "@/lib/utils";
-
-// Emoji por tipo de comida. A API não tem categorias fixas (elas vêm dos estabelecimentos),
-// então a escolha é feita por palavra-chave no nome; o que não casar recebe o prato genérico.
-const EMOJI_BY_KEYWORD: Array<[RegExp, string]> = [
-  [/pizza/, "🍕"],
-  [/hamburg|burger|lanche|hot ?dog/, "🍔"],
-  [/japon|sushi|oriental|temaki/, "🍣"],
-  [/acai|sorvete|gelad/, "🍧"],
-  [/padaria|cafe|brunch/, "🥐"],
-  [/doce|sobremesa|confeit|bolo|sorveteria/, "🍰"],
-  [/churrasc|carne|grill|espeto/, "🥩"],
-  [/mexic|taco/, "🌮"],
-  [/italian|massa|macarr/, "🍝"],
-  [/salada|saudav|fit|vegan|vegetar|natural/, "🥗"],
-  [/bebida|suco|drink|cerveja/, "🥤"],
-  [/brasileir|marmit|caseir|almoco|prato|restaurante/, "🍛"],
-];
-
-export function categoryEmoji(category: string): string {
-  const key = category
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-  return EMOJI_BY_KEYWORD.find(([re]) => re.test(key))?.[1] ?? "🍽️";
-}
 
 const chipClass = (active: boolean) =>
   cn(

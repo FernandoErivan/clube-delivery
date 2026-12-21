@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { CategorySelectItems } from "@/components/admin/category-select-items";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,8 +16,8 @@ import {
 } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { useEstablishmentOptions } from "@/hooks/use-establishment-options";
 import { formToEstablishmentRequest } from "@/lib/admin-mappers";
 import { establishmentFormSchema, type EstablishmentFormValues } from "@/lib/validation";
 import { getApiErrorMessage } from "@/services/api";
@@ -40,7 +41,6 @@ export function EstablishmentFormDialog({
   establishment?: EstablishmentResponse | null;
 }) {
   const queryClient = useQueryClient();
-  const { categories } = useEstablishmentOptions();
   const isEdit = !!establishment;
   const form = useForm<EstablishmentFormValues>({
     resolver: zodResolver(establishmentFormSchema),
@@ -97,14 +97,16 @@ export function EstablishmentFormDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Categoria</FormLabel>
-                  <FormControl>
-                    <Input list="establishment-categories" placeholder="Ex.: Pizzaria" {...field} />
-                  </FormControl>
-                  <datalist id="establishment-categories">
-                    {categories.map((c) => (
-                      <option key={c} value={c} />
-                    ))}
-                  </datalist>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Escolha uma categoria" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="max-h-80">
+                      <CategorySelectItems extra={[field.value]} />
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
