@@ -87,10 +87,10 @@ function MyCouponsPage() {
         className="mb-6"
       >
         <TabsList className="h-auto flex-wrap rounded-xl border-2 border-ink bg-card p-1">
-          <TabsTrigger value="ALL" className="rounded-lg px-4 py-1.5 data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Todos</TabsTrigger>
-          <TabsTrigger value="AVAILABLE" className="rounded-lg px-4 py-1.5 data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Disponíveis</TabsTrigger>
-          <TabsTrigger value="USED" className="rounded-lg px-4 py-1.5 data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Utilizados</TabsTrigger>
-          <TabsTrigger value="EXPIRED" className="rounded-lg px-4 py-1.5 data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Expirados</TabsTrigger>
+          <TabsTrigger value="ALL" className="min-h-11 rounded-lg px-4 text-base data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Todos</TabsTrigger>
+          <TabsTrigger value="AVAILABLE" className="min-h-11 rounded-lg px-4 text-base data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Disponíveis</TabsTrigger>
+          <TabsTrigger value="USED" className="min-h-11 rounded-lg px-4 text-base data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Utilizados</TabsTrigger>
+          <TabsTrigger value="EXPIRED" className="min-h-11 rounded-lg px-4 text-base data-[state=active]:bg-ink data-[state=active]:text-ink-foreground">Expirados</TabsTrigger>
         </TabsList>
       </Tabs>
 
