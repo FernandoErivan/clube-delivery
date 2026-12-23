@@ -1,6 +1,9 @@
 // Categorias pré-definidas para cadastrar estabelecimentos (painel admin).
-// Para mudar a lista, basta editar aqui: o formulário e os atalhos da home usam estes dados.
-// O texto de "name" é exatamente o que é salvo no banco (máx. 60 caracteres).
+// O formulário e os atalhos da home usam estes dados. O texto de "name" é exatamente o que é salvo no banco.
+//
+// ATENÇÃO: a API também só aceita estas categorias (enum EstablishmentCategory e migration V7 do back-end).
+// Ao incluir, renomear ou remover uma, altere o back-end ANTES e publique-o primeiro; senão o cadastro
+// receberá erro 400 ("Categoria inválida").
 
 export interface CategoryOption {
   name: string;

@@ -96,7 +96,7 @@ As imagens abaixo usam dados de demonstração.
 - **Recuperação de senha sem vazar informação.** A tela mostra sempre a mesma confirmação, exista ou não uma conta com aquele e-mail, e valida o formato antes de chamar a API.
 - **Erros legíveis.** `getApiErrorMessage` transforma as respostas da API (formato `ProblemDetail`, com os campos inválidos nas validações) em mensagens em português; a falta de conexão com a API tem mensagem própria.
 - **Busca e filtros fluidos.** O texto digitado passa por *debounce*, as listas paginadas mantêm a página anterior na tela enquanto carregam a próxima (`keepPreviousData`) e as mutações invalidam só as consultas afetadas.
-- **Categorias em um único lugar.** `src/lib/categories.ts` define a lista usada no cadastro do admin e os emojis dos atalhos da home. Estabelecimentos antigos, com categorias digitadas à mão, continuam funcionando.
+- **Categorias em um único lugar.** `src/lib/categories.ts` define a lista usada no cadastro do admin e os emojis dos atalhos da home. A API valida a mesma lista no servidor (e no banco), então o front só oferece o que o back-end aceita; por isso, mudar a lista exige alterar o back-end primeiro.
 - **Design com identidade própria.** Estilo "adesivo" (borda marrom grossa e sombra sólida), com as cores do logo definidas como tokens em `src/styles.css`. Os padrões de uso (busca no topo, atalhos de categoria, cupom em destaque) vêm de apps de delivery; marca, cores e imagens são próprias.
 
 ### Acessibilidade
