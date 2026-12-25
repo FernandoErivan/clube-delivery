@@ -9,14 +9,14 @@ import {
 import { establishmentFormSchema } from "@/lib/validation";
 
 describe("categorias pré-definidas", () => {
-  it("tem os 3 grupos e 23 categorias, sem repetição", () => {
+  it("tem os 3 grupos e 22 categorias, sem repetição", () => {
     expect(CATEGORY_GROUPS.map((g) => g.label)).toEqual([
       "Refeições e pratos",
       "Lanches rápidos",
       "Doces e cafés",
     ]);
-    expect(PREDEFINED_CATEGORIES).toHaveLength(23);
-    expect(new Set(PREDEFINED_CATEGORIES.map((c) => c.toLowerCase())).size).toBe(23);
+    expect(PREDEFINED_CATEGORIES).toHaveLength(22);
+    expect(new Set(PREDEFINED_CATEGORIES.map((c) => c.toLowerCase())).size).toBe(22);
   });
 
   it("todas passam na validação do formulário (1 a 60 caracteres)", () => {

@@ -97,7 +97,6 @@ const EMOJI_BY_KEYWORD: Array<[RegExp, string]> = [
   [/marmit/, "🍱"],
   [/pastel/, "🥟"],
   [/salgad/, "🥐"],
-  [/tapioca/, "🥞"],
   [/bebida|suco|drink|cerveja/, "🥤"],
   [/brasileir|caseir|almoco|prato|restaurante/, "🍛"],
 ];
