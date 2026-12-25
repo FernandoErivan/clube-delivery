@@ -23,7 +23,7 @@ function SignedOutPage() {
     <AuthShell title="Você saiu da sua conta" subtitle="Sua sessão foi encerrada com segurança. Até a próxima!">
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button variant="hero" size="lg" className="flex-1" asChild>
-          <Link to="/login" search={{ redirect: undefined }}>
+          <Link to="/login" search={{}}>
             Entrar novamente
           </Link>
         </Button>

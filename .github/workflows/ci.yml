@@ -1,0 +1,54 @@
+# Integração contínua do front-end: a cada push na main (inclusive os feitos pelo Lovable) e a cada
+# pull request, confere os tipos, o código, os testes e se o build de produção funciona.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # permite rodar manualmente pela aba "Actions"
+
+# O pipeline só precisa ler o código.
+permissions:
+  contents: read
+
+# Se chegar um push novo na mesma branch, cancela a execução antiga que ainda estava rodando.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: Tipos, lint, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22 # o Vite exige Node 20.19+ ou 22.12+
+          cache: npm # guarda as dependências entre execuções
+
+      # "npm ci" instala exatamente o que está no package-lock.json (mais confiável que "npm install").
+      - name: Instalar as dependências
+        run: npm ci
+
+      - name: Verificar os tipos (TypeScript)
+        run: npx tsc --noEmit
+
+      # A regra de formatação do Prettier fica de fora de propósito: ~40 arquivos antigos ainda não
+      # foram formatados e isso travaria a CI por estilo. Os problemas reais de código continuam barrando.
+      - name: Lint (problemas de código)
+        run: |
+          npx eslint . --rule 'prettier/prettier: off'
+
+      - name: Rodar os testes
+        run: npm test
+
+      - name: Build de produção
+        run: npm run build

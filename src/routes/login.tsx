@@ -14,9 +14,11 @@ import { safeRedirect } from "@/lib/validation";
 import { getApiErrorMessage } from "@/services/api";
 
 export const Route = createFileRoute("/login")({
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
-    redirect: typeof search.redirect === "string" ? search.redirect : undefined,
-  }),
+  // Só inclui "redirect" quando ele existe e é texto (o projeto não aceita "redirect: undefined").
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => {
+    const redirect = search["redirect"];
+    return typeof redirect === "string" ? { redirect } : {};
+  },
   head: () => ({
     meta: [
       { title: "Entrar — Clube Delivery" },

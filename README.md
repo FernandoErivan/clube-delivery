@@ -1,14 +1,16 @@
 # Clube Delivery — Front-end
 
+[![CI](https://github.com/FernandoErivan/clube-delivery/actions/workflows/ci.yml/badge.svg)](https://github.com/FernandoErivan/clube-delivery/actions/workflows/ci.yml)
+
 Clube de promoções e cupons para uma empresa de entregas. Os clientes descobrem promoções de restaurantes parceiros, pegam o cupom e usam no pedido; a administração cadastra parceiros e promoções e acompanha os resultados.
 
-É um projeto de portfólio **em produção**, dividido em dois repositórios: este (interface web) e a [API do back-end](https://github.com/FernandoErivan/delivery-club).
+É um projeto **em produção**, dividido em dois repositórios: este (interface web) e a [API do back-end](https://github.com/FernandoErivan/delivery-club).
 
 ## Demonstração
 
 | | |
 | --- | --- |
-| Front-end (Vercel) | https://clube-delivery.vercel.app |
+| Front-end (Vercel) | **https://clube-delivery.vercel.app** |
 | API (Render) | https://delivery-club.onrender.com |
 | Back-end (código) | https://github.com/FernandoErivan/delivery-club |
 
@@ -85,7 +87,7 @@ As imagens abaixo usam dados de demonstração.
 | Formulários | React Hook Form e Zod |
 | Interface | Tailwind CSS v4, shadcn/ui (Radix UI), lucide-react, Sonner |
 | Testes | Vitest, Testing Library, jsdom |
-| Qualidade | TypeScript, ESLint, Prettier |
+| Qualidade | TypeScript, ESLint, Prettier e GitHub Actions (integração contínua) |
 | Hospedagem | Vercel (front-end), Render (API) e Neon (PostgreSQL) |
 
 ## Decisões técnicas
@@ -171,6 +173,18 @@ São 21 testes automatizados (Vitest, Testing Library e jsdom) cobrindo os fluxo
 npm test
 ```
 
+### Integração contínua
+
+A cada push na `main` (inclusive os commits feitos pelo Lovable) e a cada pull request, o **GitHub Actions** (`.github/workflows/ci.yml`) roda, nesta ordem:
+
+1. `npm ci`, que instala exatamente o que está no `package-lock.json`;
+2. `tsc --noEmit`, a verificação de tipos;
+3. o **ESLint**, para problemas de código (hooks usados de forma errada, `debugger` esquecido, imports proibidos...);
+4. `npm test`, os 21 testes;
+5. `npm run build`, o build de produção.
+
+Qualquer passo que falhe marca a execução como reprovada. A formatação do Prettier ainda **não** é exigida pela CI: cerca de 40 arquivos antigos não foram formatados (veja os próximos passos).
+
 ## Deploy
 
 - **Front-end na Vercel.** O Nitro detecta a Vercel e usa o preset `vercel` sozinho.
@@ -184,7 +198,7 @@ A API fica em [FernandoErivan/delivery-club](https://github.com/FernandoErivan/d
 
 ## Próximos passos
 
-- Pipeline no GitHub Actions rodando os testes a cada push.
+- Formatar o código antigo com `npm run format` e passar a exigir a formatação do Prettier na CI.
 - Trocar a senha estando logado.
 - Domínio próprio, para melhorar a entrega dos e-mails de recuperação de senha.
 
