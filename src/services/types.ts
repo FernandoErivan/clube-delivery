@@ -49,6 +49,11 @@ export interface UpdateProfileRequest {
   phone: string;
 }
 
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
 // ---------- Auth ----------
 export interface RegisterRequest {
   name: string;

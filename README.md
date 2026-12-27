@@ -58,7 +58,7 @@ As imagens abaixo usam dados de demonstração.
 **Cliente logado**
 - **Pegar o cupom** de uma promoção (um por pessoa em cada promoção; a regra é garantida pelo back-end).
 - **Meus cupons**: lista com filtro por status (disponíveis, utilizados, expirados), cópia do código e uso do cupom com confirmação.
-- Editar nome e telefone no perfil.
+- Editar nome e telefone no perfil e **trocar a senha** (a sessão atual continua logada; os outros aparelhos são desconectados).
 
 **Administrador**
 - Painel com indicadores: usuários, estabelecimentos, promoções ativas, cupons resgatados e usados, taxa de conversão e promoções mais resgatadas.
@@ -95,6 +95,7 @@ As imagens abaixo usam dados de demonstração.
 - **Camada de serviços separada da interface.** Toda chamada HTTP fica em `src/services` e os tipos em `src/services/types.ts` espelham os DTOs da API. As telas só consomem esses serviços.
 - **Sessão com JWT.** O token e a data de expiração ficam no `localStorage`; um interceptor do Axios envia o `Authorization: Bearer`. Se a API responder 401 fora das rotas de autenticação, a sessão local é limpa e a pessoa é levada ao login com `?redirect=` para voltar de onde parou.
 - **Logout que revoga o token.** Sair chama a API para invalidar o token e leva a `/saiu`. A navegação acontece *antes* de limpar a sessão, para nenhuma guarda de rota enxergar "sem usuário" no meio do caminho. Isso corrige um laço infinito de redirecionamento que já aconteceu e hoje tem testes de regressão.
+- **Troca de senha sem derrubar a sessão.** A troca invalida todos os tokens antigos no servidor, então a API devolve um token novo e o front o guarda **na hora**, antes de qualquer outra chamada; senão a próxima requisição levaria 401 e deslogaria a pessoa. Erros de regra (senha atual incorreta) chegam como 422 com o campo em `fields` e aparecem embaixo do campo certo, sem encerrar a sessão.
 - **Recuperação de senha sem vazar informação.** A tela mostra sempre a mesma confirmação, exista ou não uma conta com aquele e-mail, e valida o formato antes de chamar a API.
 - **Erros legíveis.** `getApiErrorMessage` transforma as respostas da API (formato `ProblemDetail`, com os campos inválidos nas validações) em mensagens em português; a falta de conexão com a API tem mensagem própria.
 - **Busca e filtros fluidos.** O texto digitado passa por *debounce*, as listas paginadas mantêm a página anterior na tela enquanto carregam a próxima (`keepPreviousData`) e as mutações invalidam só as consultas afetadas.
@@ -162,11 +163,12 @@ Abra o endereço que o Vite mostrar no terminal.
 
 ## Testes
 
-São 21 testes automatizados (Vitest, Testing Library e jsdom) cobrindo os fluxos que mais quebram:
+São 25 testes automatizados (Vitest, Testing Library e jsdom) cobrindo os fluxos que mais quebram:
 
 - **Autenticação e rotas protegidas:** redirecionamento único para `/login` (sem laço), acesso ao painel e logout que revoga o token.
 - **Sessão expirada:** 401 em rota comum encerra a sessão e redireciona; 401 vindo do logout não.
 - **Recuperação de senha:** pedido do link, validação na tela sem chamar a API, token da URL, link inválido ou expirado.
+- **Troca de senha:** envia só a senha atual e a nova, guarda o token novo sem sair da tela, mostra "senha atual incorreta" no campo sem deslogar e barra na tela senhas diferentes, fracas ou iguais à atual.
 - **Página `/saiu`** e **categorias** (lista sem repetições, dentro do limite do banco e com emoji próprio).
 
 ```bash
@@ -180,7 +182,7 @@ A cada push na `main` (inclusive os commits feitos pelo Lovable) e a cada pull r
 1. `npm ci`, que instala exatamente o que está no `package-lock.json`;
 2. `tsc --noEmit`, a verificação de tipos;
 3. o **ESLint**, para problemas de código (hooks usados de forma errada, `debugger` esquecido, imports proibidos...);
-4. `npm test`, os 21 testes;
+4. `npm test`, os 25 testes;
 5. `npm run build`, o build de produção.
 
 Qualquer passo que falhe marca a execução como reprovada. A formatação do Prettier ainda **não** é exigida pela CI: cerca de 40 arquivos antigos não foram formatados (veja os próximos passos).
@@ -199,7 +201,6 @@ A API fica em [FernandoErivan/delivery-club](https://github.com/FernandoErivan/d
 ## Próximos passos
 
 - Formatar o código antigo com `npm run format` e passar a exigir a formatação do Prettier na CI.
-- Trocar a senha estando logado.
 - Domínio próprio, para melhorar a entrega dos e-mails de recuperação de senha.
 
 ## Sobre o Lovable

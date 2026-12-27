@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { onUnauthorized } from "@/services/api";
 import { authService } from "@/services/authService";
 import { sessionFromAuthResponse, tokenStorage } from "@/services/tokenStorage";
-import type { LoginRequest, RegisterRequest, UserResponse } from "@/services/types";
+import type { ChangePasswordRequest, LoginRequest, RegisterRequest, UserResponse } from "@/services/types";
 import { userService } from "@/services/userService";
 
 interface AuthContextValue {
@@ -17,6 +17,8 @@ interface AuthContextValue {
   register: (body: RegisterRequest) => Promise<UserResponse>;
   logout: () => void;
   setUser: (user: UserResponse) => void;
+  /** Troca a senha e mantém esta sessão logada com o token novo (os outros aparelhos são desconectados). */
+  changePassword: (body: ChangePasswordRequest) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -79,6 +81,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUserState(u);
   }, []);
 
+  const changePassword = useCallback(async (body: ChangePasswordRequest) => {
+    const res = await userService.changePassword(body);
+    // A troca invalidou o token antigo no servidor: guarda o novo NA HORA, antes de qualquer outra chamada,
+    // senão a próxima requisição sairia com o token antigo, levaria 401 e deslogaria a pessoa.
+    tokenStorage.set(sessionFromAuthResponse(res));
+    setUserState(res.user);
+  }, []);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
@@ -89,8 +99,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       register,
       logout,
       setUser,
+      changePassword,
     }),
-    [user, ready, login, register, logout, setUser],
+    [user, ready, login, register, logout, setUser, changePassword],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

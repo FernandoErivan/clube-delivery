@@ -49,6 +49,22 @@ export const resetPasswordSchema = z
     message: "As senhas não coincidem",
   });
 
+/** Troca de senha com o usuário logado. A API também confere a senha atual (ChangePasswordRequest). */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Informe a senha atual").max(72, "Máximo de 72 caracteres"),
+    newPassword: passwordField,
+    confirmPassword: z.string().min(1, "Confirme a nova senha"),
+  })
+  .refine((v) => v.newPassword === v.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "As senhas não coincidem",
+  })
+  .refine((v) => v.newPassword !== v.currentPassword, {
+    path: ["newPassword"],
+    message: "A nova senha precisa ser diferente da atual",
+  });
+
 export const profileSchema = z.object({ name: nameField, phone: phoneField });
 
 /** Só aceita caminhos internos para evitar redirecionamento aberto. */

@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
 
+import { ChangePasswordCard } from "@/components/club/change-password-card";
 import { PageHeader } from "@/components/club/page-header";
 import { ErrorState, PageLoader } from "@/components/club/state-views";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
       { title: "Meu perfil — Clube Delivery" },
-      { name: "description", content: "Atualize seu nome e telefone na sua conta do Clube Delivery." },
+      { name: "description", content: "Atualize seu nome e telefone e altere a senha da sua conta do Clube Delivery." },
       { property: "og:title", content: "Meu perfil — Clube Delivery" },
       { property: "og:description", content: "Gerencie os dados da sua conta." },
       { property: "og:type", content: "website" },
@@ -128,6 +129,7 @@ function ProfilePage() {
           </Form>
         </div>
       )}
+      {!me.isError && <ChangePasswordCard />}
     </div>
   );
 }

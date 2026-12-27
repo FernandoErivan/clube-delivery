@@ -71,6 +71,24 @@ export function cleanParams<T extends object>(params?: T): Partial<T> | undefine
   return out as Partial<T>;
 }
 
+/**
+ * Erros por campo da resposta da API ({ fields: { campo: "mensagem" } }), usados pelas validações (400)
+ * e por regras de um campo específico (422), como "senha atual incorreta". Vazio se não houver.
+ */
+export function getApiFieldErrors(error: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (axios.isAxiosError(error)) {
+    const data = error.response?.data as Record<string, unknown> | undefined;
+    const fields = data && typeof data === "object" ? data["fields"] : undefined;
+    if (fields && typeof fields === "object") {
+      for (const [key, value] of Object.entries(fields as Record<string, unknown>)) {
+        if (typeof value === "string" && value.trim() !== "") out[key] = value;
+      }
+    }
+  }
+  return out;
+}
+
 /** Extrai uma mensagem legível de erros do Spring (ProblemDetail, message, validações). */
 export function getApiErrorMessage(error: unknown, fallback = "Algo deu errado. Tente novamente."): string {
   if (axios.isAxiosError(error)) {
